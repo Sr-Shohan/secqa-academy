@@ -7,7 +7,7 @@ export function Footer() {
         <div className="flex items-center gap-2">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-orange-600" />
           <span className="font-medium text-neutral-900">SecQA</span>
-          <span>— Application Security Field Manual for QA Engineers</span>
+          <span>— Break it in QA. Never in production.</span>
         </div>
         <div className="flex flex-wrap items-center gap-5">
           <Link href="/burp-suite" className="hover:text-neutral-950 transition-colors">
