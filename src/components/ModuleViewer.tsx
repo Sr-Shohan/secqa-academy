@@ -65,8 +65,8 @@ export function ModuleViewer({ moduleData }: ModuleViewerProps) {
 
   return (
     <>
-      {/* Subtle 2px Reading Progress Indicator */}
-      <div className="fixed top-14 left-0 right-0 z-40 h-[2px] bg-transparent pointer-events-none">
+      {/* Subtle reading progress bar pinned cleanly to top edge */}
+      <div className="fixed top-0 left-0 right-0 z-[60] h-[2.5px] bg-transparent pointer-events-none">
         <div
           className="h-full bg-orange-600 transition-[width] duration-150"
           style={{ width: `${readPct}%` }}
@@ -232,7 +232,7 @@ export function ModuleViewer({ moduleData }: ModuleViewerProps) {
                     <h3 className="text-[15px] font-semibold text-neutral-950">{item.step}</h3>
                     <p className="text-[15px] text-neutral-600 prose-measure">{item.detail}</p>
                     {item.example && (
-                      <pre className="overflow-x-auto rounded-md bg-[#141416] px-4 py-3 font-mono text-xs text-neutral-200 leading-relaxed">
+                      <pre className="whitespace-pre-wrap break-words rounded-md bg-[#141416] px-4 py-3 font-mono text-xs text-neutral-200 leading-relaxed">
                         {item.example}
                       </pre>
                     )}
