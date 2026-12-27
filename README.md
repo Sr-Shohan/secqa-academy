@@ -33,8 +33,6 @@
   - Live CVSS v3.1 calculator + instant Markdown generator for **HackerOne/Bugcrowd** and **Jira Security Tickets**.
 - **Payloads, Commands & Playwright Vault (`/cheatsheets`)**
   - Searchable one-click-copy payloads, Nmap/CEH commands, Google Dorks, and **Playwright automated security assertions**.
-- **CEH & AppSec Exam Quiz Arena (`/ceh-quiz`)**
-  - Interactive practice exam with live score tracking and explanations.
 - **20-Point Pre-Release QA Security Checklist (`/checklist`)**
   - Filterable by category (`Foundations`, `Auth & Access`, `Injection & XSS`, `API & Logic`, `Config & Ops`, `CEH & Bug Bounty`).
 - **Automatic Progress Tracking**

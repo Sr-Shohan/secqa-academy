@@ -22,9 +22,6 @@ export function Footer() {
           <Link href="/report-builder" className="hover:text-neutral-950 transition-colors">
             CVSS
           </Link>
-          <Link href="/ceh-quiz" className="hover:text-neutral-950 transition-colors">
-            CEH Quiz
-          </Link>
           <Link href="/checklist" className="hover:text-neutral-950 transition-colors">
             Checklist
           </Link>

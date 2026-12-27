@@ -13,7 +13,6 @@ const NAV_LINKS = [
   { href: '/playground', label: 'Playground' },
   { href: '/cheatsheets', label: 'Payloads' },
   { href: '/report-builder', label: 'CVSS' },
-  { href: '/ceh-quiz', label: 'CEH Quiz' },
   { href: '/checklist', label: 'Checklist' },
 ];
 

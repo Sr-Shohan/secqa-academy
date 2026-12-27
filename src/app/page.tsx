@@ -125,7 +125,7 @@ export default function HomePage() {
             Field Tools
           </span>
           <span className="mt-1 block font-mono text-sm font-medium text-neutral-900">
-            Burp &middot; CVSS &middot; CEH
+            Burp &middot; CVSS &middot; Payloads
           </span>
         </Link>
       </section>
