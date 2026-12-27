@@ -15,6 +15,8 @@ import { SsrfLab } from '@/components/playground/SsrfLab';
 import { OtpLab } from '@/components/playground/OtpLab';
 import { CsrfLab } from '@/components/playground/CsrfLab';
 import { LabExplainer } from '@/components/playground/LabExplainer';
+import { SecurityDiagram } from '@/components/SecurityDiagram';
+import { LAB_DIAGRAMS } from '@/data/diagrams';
 
 const LABS: Array<{ id: PlaygroundLabId; label: string }> = [
   { id: 'sqli', label: 'SQL Injection' },
@@ -89,6 +91,9 @@ function PlaygroundContent() {
           );
         })}
       </div>
+
+      {/* Animated Visual Architecture Diagram */}
+      <SecurityDiagram key={activeLab} spec={LAB_DIAGRAMS[activeLab]} />
 
       {/* Guided Analogy, 3-Step Mission & Hint */}
       <LabExplainer labId={activeLab} />

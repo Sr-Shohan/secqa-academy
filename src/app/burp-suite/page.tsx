@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BURP_SECTIONS } from '@/data/burpPath';
 import { BurpScreenshot } from '@/components/burp/BurpScreenshot';
+import { SecurityDiagram } from '@/components/SecurityDiagram';
+import { BURP_OVERVIEW_DIAGRAM } from '@/data/diagrams';
 import { CopyButton } from '@/components/CopyButton';
 
 export default function BurpSuitePage() {
@@ -33,6 +35,9 @@ export default function BurpSuitePage() {
           <ArrowRight className="h-3.5 w-3.5" />
         </Link>
       </header>
+
+      {/* Animated MITM Proxy Architecture Diagram */}
+      <SecurityDiagram spec={BURP_OVERVIEW_DIAGRAM} />
 
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <aside className="hidden lg:block lg:col-span-3">

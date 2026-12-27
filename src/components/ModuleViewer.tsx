@@ -8,6 +8,8 @@ import { SECURITY_MODULES } from '@/data/curriculum';
 import { SecurityModule } from '@/types/security';
 import { CopyButton } from '@/components/CopyButton';
 import { ConceptExplainer } from '@/components/ConceptExplainer';
+import { SecurityDiagram } from '@/components/SecurityDiagram';
+import { MODULE_DIAGRAMS } from '@/data/diagrams';
 import { loadProgress, toggleModuleCompleted } from '@/lib/progress';
 
 interface ModuleViewerProps {
@@ -196,7 +198,10 @@ export function ModuleViewer({ moduleData }: ModuleViewerProps) {
             </header>
 
             {/* Interactive Analogy & Attack Flow */}
-            <div id="analogy" className="scroll-mt-24">
+            <div id="analogy" className="scroll-mt-24 space-y-6">
+              {MODULE_DIAGRAMS[moduleData.slug] && (
+                <SecurityDiagram spec={MODULE_DIAGRAMS[moduleData.slug]} />
+              )}
               <ConceptExplainer slug={moduleData.slug} />
             </div>
 
