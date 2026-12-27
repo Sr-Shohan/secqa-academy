@@ -1,46 +1,78 @@
-# 🛡️ SecQA Lab — Application Security Testing for QA Engineers
+# SecQA — Application Security Testing Manual & Lab
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-secqa--academy.vercel.app-10b981?style=for-the-badge&logo=vercel&logoColor=white)](https://secqa-academy.vercel.app/)
-[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06b6d4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Live Demo](https://img.shields.io/badge/Live%20Site-secqa--academy.vercel.app-ea580c?style=for-the-badge&logo=vercel&logoColor=white)](https://secqa-academy.vercel.app/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-111111?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-111111?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-111111?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-**🌐 Live Site:** **https://secqa-academy.vercel.app/**
+**Live Site:** **https://secqa-academy.vercel.app/**
 
-**SecQA Lab** is a modern, section-by-section **Application Security Testing**, **CEH (Certified Ethical Hacker)**, and **Bug Bounty** learning platform built specifically for **QA Engineers**. Learn every vulnerability in plain English, copy ready-to-use QA test cases & payloads, and practice safely inside an in-browser **Interactive Security Playground**.
+**SecQA** is a minimalist, Swiss-editorial **Application Security Testing**, **CEH**, and **Bug Bounty** field manual built for **QA Engineers**. Every concept is broken down with plain-English analogies, custom animated SVG attack/defense flow diagrams, clickable Burp Suite mini-simulators, and nine safe in-browser labs.
 
 ---
 
-## ✨ Key Features
+## Highlights
 
-- **16-Module Section-by-Section Curriculum**
-  - Written specifically for QA Engineers, Bug Bounty beginners, and CEH candidates.
-  - Every module includes: **What Is It?**, **Why QA Engineers Care**, **Step-by-Step Testing Instructions**, **QA Test Cases (Input / Expected / Red Flag)**, **Copyable Payloads**, **Vulnerable vs. Secure Code**, and a **Knowledge Check Quiz**.
-- **Interactive Security Testing Playground (`/playground`)**
-  - 9 safe, client-side simulated labs with a **Vulnerable Mode vs. Secure Mode** toggle:
-    1. **SQL Injection Lab** — Live SQL query visualizer & auth bypass practice.
-    2. **XSS Sandbox** — Safe in-browser XSS detection & output-encoding comparison.
-    3. **IDOR & Access Control Lab** — Simulated REST API inspector for horizontal/vertical IDOR.
-    4. **JWT Tampering Lab** — Live JWT claim decoder (`role: admin`, `alg: none`) & signature verification tester.
-    5. **Security Headers & CORS Analyzer** — Interactive HTTP response header hardening scorer (0–100).
-    6. **Business Logic & Checkout Tamper Lab** — Intercept and tamper with `unitPrice` and `quantity` payloads.
-    7. **SSRF & Path Traversal Lab** — Test AWS metadata (`169.254.169.254`), localhost, and `../../../../etc/passwd`.
-    8. **OTP Brute-Force & Rate-Limit Lab** — Simulate Burp Intruder bursts vs. `429 Too Many Requests` lockouts.
-    9. **CSRF Simulator Lab** — Test cross-site form submission vs. `SameSite=Strict` + Anti-CSRF tokens.
-- **Dedicated Burp Suite Learning Path (`/burp-suite`)**
-  - 7 step-by-step sections with annotated Burp Suite UI screenshots and real HTTP request/response examples.
-- **CVSS v3.1 Bug Report Builder (`/report-builder`)**
-  - Live CVSS v3.1 calculator + instant Markdown generator for **HackerOne/Bugcrowd** and **Jira Security Tickets**.
+- **Animated Attack & Defense Flow Diagrams**
+  - Custom 60fps SVG diagrams inside every learning module, every playground lab, and the Burp Suite guide.
+  - Toggle live between **Vulnerable** and **Secure** paths to watch packets breach the target node or bounce off the trust-boundary guard (`401`, `403`, `429`, parameterized, escaped), plus **Play / Pause** and reduced-motion support.
+- **Interactive Curriculum Index (`/`)**
+  - Multi-facet filtering by **Category**, **Difficulty Level**, **Has Lab**, **Unread Only**, and live text search.
+  - **One-click completion toggles** and expandable **Preview** drawers showing each module's analogy, QA rule of thumb, and direct lab links.
+  - Live progress bars in the telemetry strip and a dynamic **`Continue Module XX`** resume CTA.
+- **16-Module Reading Experience (`/learn/[slug]`)**
+  - **Plain-English Analogy** + interactive **Auto-Play 3-Step Concept Flow** (`Normal Flow` → `What Changes` → `Server Reaction`).
+  - Step-by-step QA testing instructions, **QA Test Cases (Input / Expected / Red Flag)**, copyable payloads, vulnerable vs. secure code comparisons, and a quick knowledge check.
+  - Top **2px reading progress bar**, in-page quick-jump anchors, live sidebar checkmarks, and a mobile module switcher.
+- **Interactive Burp Suite Field Guide (`/burp-suite`)**
+  - Animated `Browser ↔ Burp Proxy (127.0.0.1:8080) ↔ Target API` MITM architecture diagram.
+  - **7 clickable mini-simulators** with real HTTP request/response transcripts:
+    1. **Proxy Listener & CA Setup** — Toggle listener & launch built-in browser.
+    2. **Intercept** — Tamper `"role": "user"` → `"admin"`, then click **Forward** or **Drop**.
+    3. **Target Scope** — Live-filter the Site Map by scope, static assets, and parameters.
+    4. **Repeater** — Switch between `ID: 1042` and `ID: 1041` and fire to trigger IDOR.
+    5. **Intruder** — Run requests and sort by Length to spot the `200 OK` anomaly.
+    6. **Decoder** — Live Base64 encode/decode workbench.
+    7. **5-Minute QA Workflow** — Interactive step-by-step sprint playbook.
+- **Security Testing Playground (`/playground`)**
+  - **9 safe, client-side labs** with **Vulnerable vs. Secure** mode toggles, guided **3-step mission checklists** (`Mission X/3`), live progress bars, collapsible hints, and prev/next lab navigation:
+    1. SQL Injection
+    2. XSS Sandbox
+    3. IDOR / Access Control
+    4. JWT Tampering (`role: admin`, `alg: none`)
+    5. Security Headers & CORS Hardening (0–100 scorer)
+    6. Business Logic & Checkout Tamper
+    7. SSRF & Path Traversal (`169.254.169.254`, `../../../../etc/passwd`)
+    8. OTP Brute-Force & Rate Limit (`429 Too Many Requests`)
+    9. CSRF Simulator (`SameSite=Strict` + Anti-CSRF token)
 - **Payloads, Commands & Playwright Vault (`/cheatsheets`)**
-  - Searchable one-click-copy payloads, Nmap/CEH commands, Google Dorks, and **Playwright automated security assertions**.
-- **20-Point Pre-Release QA Security Checklist (`/checklist`)**
-  - Filterable by category (`Foundations`, `Auth & Access`, `Injection & XSS`, `API & Logic`, `Config & Ops`, `CEH & Bug Bounty`).
-- **Automatic Progress Tracking**
+  - Searchable one-click-copy SQLi/XSS/SSRF/SSTI probes, CEH Nmap & recon commands, and **Playwright automated security assertions**.
+- **CVSS v3.1 Bug Report Builder (`/report-builder`)**
+  - Live CVSS v3.1 base score & vector calculator with vulnerability presets and instant Markdown generation for **Bug Bounty** and **Jira Security Tickets**.
+- **20-Point QA Security Checklist (`/checklist`)**
+  - Filterable by **Category** and **Severity** (`Critical`, `High`, `Medium`), progress bar, bulk **Check all visible**, and one-click **`Copy Sign-Off MD`** export for PRs/release tickets.
+- **Global Command Search (`Ctrl+K` / `⌘K`)**
+  - Keyboard-navigable quick-jump palette (`↑` / `↓` / `Enter` / `Esc`) across all 16 modules, 9 labs, 7 Burp sections, and tools.
+- **Local Progress Persistence**
   - Tracks completed modules, solved playground labs, and verified checklist items in `localStorage`.
 
 ---
 
-## 📚 Curriculum Overview (16 Modules)
+## Routes
+
+| Route | Description |
+|---|---|
+| `/` | Interactive Curriculum Index, progress strip, filters & inline previews |
+| `/learn/[slug]` | 16 editorial modules with animated diagrams, analogies & quizzes |
+| `/burp-suite` | Interactive Burp Suite field guide with 7 clickable mini-simulators |
+| `/playground` | 9 hands-on labs with animated diagrams, guided missions & hints |
+| `/cheatsheets` | Searchable payloads, CEH/Nmap commands & Playwright security specs |
+| `/report-builder` | CVSS v3.1 calculator & Bug Bounty / Jira Markdown generator |
+| `/checklist` | 20-point pre-release checklist with severity filters & MD sign-off export |
+
+---
+
+## Curriculum Overview (16 Modules)
 
 | # | Module | Category | Focus |
 |---|---|---|---|
@@ -63,17 +95,25 @@
 
 ---
 
-## 🛠️ Tech Stack
+## Design System
 
-- **Framework:** Next.js 16 (App Router)
+- **Editorial Paper + Matte Ink:** Warm stone background (`#f8f8f6`), obsidian ink (`#111111`), hairline rules (`#e5e5e5`), single signal-orange accent (`#ea580c`), and matte-ink (`#111318` / `#141416`) code blocks, terminals, diagrams, and Burp Suite simulators.
+- **Typography:** Tight geometric headings paired with a `66ch` reading measure (`line-height: 1.72`) and `tabular-nums` alignment for indices and progress counters.
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 (App Router, Turbopack)
 - **Language:** TypeScript
 - **Styling:** Tailwind CSS v4
 - **Icons:** Lucide React
+- **Visuals:** Native SVG `<animateMotion>` flow diagrams
 - **Deployment:** Vercel
 
 ---
 
-## 🚀 Run Locally
+## Run Locally
 
 ```bash
 git clone https://github.com/Sr-Shohan/secqa-academy.git
@@ -82,4 +122,4 @@ npm install
 npm run dev
 ```
 
-Open **http://localhost:3000** in your browser.
+Open **http://localhost:3000** in your browser. Press **`Ctrl+K`** anywhere to open quick search.
