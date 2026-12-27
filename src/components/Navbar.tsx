@@ -8,6 +8,7 @@ import {
   Terminal,
   BookOpen,
   CheckSquare,
+  Flame,
   Menu,
   X,
 } from 'lucide-react';
@@ -16,6 +17,7 @@ import { SECURITY_MODULES } from '@/data/curriculum';
 
 const NAV_LINKS = [
   { href: '/', label: 'Learning Path', icon: BookOpen },
+  { href: '/burp-suite', label: 'Burp Suite', icon: Flame },
   { href: '/playground', label: 'Playground', icon: Terminal },
   { href: '/checklist', label: 'QA Checklist', icon: CheckSquare },
 ];

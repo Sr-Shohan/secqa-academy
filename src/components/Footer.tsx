@@ -12,6 +12,9 @@ export function Footer() {
           </span>
         </div>
         <div className="flex items-center gap-5">
+          <Link href="/burp-suite" className="hover:text-amber-300 transition-colors">
+            Burp Suite Path
+          </Link>
           <Link href="/playground" className="hover:text-emerald-300 transition-colors">
             Interactive Playground
           </Link>

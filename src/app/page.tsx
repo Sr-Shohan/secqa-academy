@@ -111,6 +111,13 @@ export default function HomePage() {
               </Link>
 
               <Link
+                href="/burp-suite"
+                className="inline-flex items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-5 py-3 text-sm font-semibold text-amber-200 hover:bg-amber-500/20 transition-all"
+              >
+                Burp Suite Guide
+              </Link>
+
+              <Link
                 href="/checklist"
                 className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-slate-600 hover:bg-slate-800 transition-all"
               >
