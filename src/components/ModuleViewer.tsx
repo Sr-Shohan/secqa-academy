@@ -164,10 +164,10 @@ export function ModuleViewer({ moduleData }: ModuleViewerProps) {
                 </button>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-neutral-950 leading-tight">
+              <h1 className="text-[28px] sm:text-4xl font-bold tracking-[-0.03em] text-zinc-950 leading-[1.12]">
                 {moduleData.title}
               </h1>
-              <p className="mt-3 text-base text-neutral-600 leading-relaxed">
+              <p className="mt-3 text-[15px] sm:text-base text-zinc-600 leading-relaxed max-w-2xl">
                 {moduleData.subtitle}
               </p>
 
@@ -206,18 +206,18 @@ export function ModuleViewer({ moduleData }: ModuleViewerProps) {
             </div>
 
             {/* Concept & QA Relevance */}
-            <section className="grid grid-cols-1 gap-8 md:grid-cols-2 rounded-xl border border-neutral-200 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+            <section className="grid grid-cols-1 gap-6 md:grid-cols-2 rounded-xl border border-zinc-200 bg-zinc-50/70 p-5 sm:p-6">
               <div>
-                <h2 className="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-2.5">
+                <h2 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-500 mb-2">
                   01 / Concept
                 </h2>
-                <p className="text-[15px] text-neutral-800 prose-measure">{moduleData.whatItIs}</p>
+                <p className="text-[15px] text-zinc-800 prose-measure">{moduleData.whatItIs}</p>
               </div>
               <div>
-                <h2 className="font-mono text-[11px] uppercase tracking-wider text-orange-600 mb-2.5">
+                <h2 className="font-mono text-[11px] font-semibold uppercase tracking-wider text-orange-600 mb-2">
                   02 / Why QA Cares
                 </h2>
-                <p className="text-[15px] text-neutral-800 prose-measure">{moduleData.whyQaCares}</p>
+                <p className="text-[15px] text-zinc-800 prose-measure">{moduleData.whyQaCares}</p>
               </div>
             </section>
 

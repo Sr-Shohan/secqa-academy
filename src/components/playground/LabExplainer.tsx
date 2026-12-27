@@ -41,7 +41,7 @@ export function LabExplainer({ labId }: { labId: PlaygroundLabId }) {
         <button
           type="button"
           onClick={() => setShowHint((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-[#f8f8f6] px-3 py-1.5 font-mono text-[11px] font-medium text-neutral-700 hover:border-neutral-950 cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-zinc-50 px-3 py-1.5 font-mono text-[11px] font-medium text-neutral-700 hover:border-neutral-950 cursor-pointer shrink-0"
         >
           {showHint ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
           {showHint ? 'Hide Hint' : 'Need a Hint?'}
@@ -70,7 +70,7 @@ export function LabExplainer({ labId }: { labId: PlaygroundLabId }) {
             className={`flex items-start gap-2.5 rounded-md border p-3 text-xs cursor-pointer transition-all ${
               checked[idx]
                 ? 'border-neutral-950 bg-neutral-50 text-neutral-400 line-through'
-                : 'border-neutral-200 bg-[#f8f8f6] text-neutral-700 hover:border-neutral-500 hover:bg-white'
+                : 'border-neutral-200 bg-zinc-50 text-neutral-700 hover:border-neutral-500 hover:bg-white'
             }`}
           >
             <input

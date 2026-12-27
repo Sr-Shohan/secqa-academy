@@ -7,14 +7,14 @@ import { MobileBottomNav } from '@/components/MobileBottomNav';
 export const metadata: Metadata = {
   title: 'SecQA — Application Security Testing Manual & Lab',
   description:
-    'Minimalist application security testing curriculum, Burp Suite field guide, and interactive playground for QA engineers.',
+    'Application security testing curriculum, interactive Burp Suite guide, and hands-on playground for QA engineers.',
 };
 
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: '#f8f8f6',
+  themeColor: '#ffffff',
 };
 
 export default function RootLayout({
@@ -24,7 +24,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col bg-[#f8f8f6] text-[#111111] pb-16 md:pb-0">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-white text-zinc-950 pb-16 md:pb-0">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

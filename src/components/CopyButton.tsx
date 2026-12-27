@@ -25,7 +25,7 @@ export function CopyButton({ text, label = 'Copy' }: CopyButtonProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-neutral-700 hover:border-neutral-900 hover:text-neutral-950 transition-colors cursor-pointer"
+      className="inline-flex items-center gap-1.5 rounded-md border border-zinc-300 bg-white px-2.5 py-1 font-mono text-[11px] font-medium text-zinc-700 hover:border-zinc-950 hover:text-zinc-950 transition-colors cursor-pointer"
     >
       {copied ? (
         <>

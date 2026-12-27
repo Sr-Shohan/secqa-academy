@@ -63,7 +63,7 @@ export function ConceptExplainer({ slug }: { slug: string }) {
                 className={`rounded-md px-3 py-1.5 font-mono text-[11px] transition-colors cursor-pointer ${
                   step === s.id
                     ? 'bg-neutral-950 text-white'
-                    : 'border border-neutral-300 bg-[#f8f8f6] text-neutral-600 hover:border-neutral-950'
+                    : 'border border-neutral-300 bg-zinc-50 text-neutral-600 hover:border-neutral-950'
                 }`}
               >
                 {s.label}
@@ -87,7 +87,7 @@ export function ConceptExplainer({ slug }: { slug: string }) {
           </div>
 
           {step === 3 && (
-            <div className="inline-flex rounded-md border border-neutral-300 bg-[#f8f8f6] p-0.5 text-[11px] font-mono">
+            <div className="inline-flex rounded-md border border-neutral-300 bg-zinc-50 p-0.5 text-[11px] font-mono">
               <button
                 type="button"
                 onClick={() => {

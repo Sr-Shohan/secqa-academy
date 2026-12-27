@@ -2,11 +2,11 @@ import Link from 'next/link';
 
 export function Footer() {
   return (
-    <footer className="border-t border-neutral-200 bg-[#f8f8f6] py-8 mt-20">
-      <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-neutral-500">
+    <footer className="border-t border-zinc-200 bg-zinc-50/70 py-8 mt-20">
+      <div className="mx-auto flex max-w-6xl flex-col sm:flex-row items-center justify-between gap-4 px-4 sm:px-6 text-xs text-zinc-600">
         <div className="flex items-center gap-2">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-orange-600" />
-          <span className="font-medium text-neutral-900">SecQA</span>
+          <span className="font-semibold text-zinc-950">SecQA</span>
           <span>— Break it in QA. Never in production.</span>
         </div>
         <div className="flex flex-wrap items-center gap-5">

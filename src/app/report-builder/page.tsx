@@ -209,7 +209,7 @@ ${fix}`;
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
               <div>
                 <label className="block text-neutral-500 mb-1">Attack Vector</label>
-                <select value={av} onChange={(e) => setAv(e.target.value as AV)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-1.5 text-neutral-950">
+                <select value={av} onChange={(e) => setAv(e.target.value as AV)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-1.5 text-neutral-950">
                   <option value="N">Network</option>
                   <option value="A">Adjacent</option>
                   <option value="L">Local</option>
@@ -218,14 +218,14 @@ ${fix}`;
               </div>
               <div>
                 <label className="block text-neutral-500 mb-1">Complexity</label>
-                <select value={ac} onChange={(e) => setAc(e.target.value as AC)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-1.5 text-neutral-950">
+                <select value={ac} onChange={(e) => setAc(e.target.value as AC)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-1.5 text-neutral-950">
                   <option value="L">Low</option>
                   <option value="H">High</option>
                 </select>
               </div>
               <div>
                 <label className="block text-neutral-500 mb-1">Privileges</label>
-                <select value={pr} onChange={(e) => setPr(e.target.value as PR)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-1.5 text-neutral-950">
+                <select value={pr} onChange={(e) => setPr(e.target.value as PR)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-1.5 text-neutral-950">
                   <option value="N">None</option>
                   <option value="L">Low</option>
                   <option value="H">High</option>
@@ -233,21 +233,21 @@ ${fix}`;
               </div>
               <div>
                 <label className="block text-neutral-500 mb-1">Interaction</label>
-                <select value={ui} onChange={(e) => setUi(e.target.value as UI)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-1.5 text-neutral-950">
+                <select value={ui} onChange={(e) => setUi(e.target.value as UI)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-1.5 text-neutral-950">
                   <option value="N">None</option>
                   <option value="R">Required</option>
                 </select>
               </div>
               <div>
                 <label className="block text-neutral-500 mb-1">Scope</label>
-                <select value={s} onChange={(e) => setS(e.target.value as S)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-1.5 text-neutral-950">
+                <select value={s} onChange={(e) => setS(e.target.value as S)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-1.5 text-neutral-950">
                   <option value="U">Unchanged</option>
                   <option value="C">Changed</option>
                 </select>
               </div>
               <div>
                 <label className="block text-neutral-500 mb-1">Confidentiality</label>
-                <select value={c} onChange={(e) => setC(e.target.value as CIA)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-1.5 text-neutral-950">
+                <select value={c} onChange={(e) => setC(e.target.value as CIA)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-1.5 text-neutral-950">
                   <option value="N">None</option>
                   <option value="L">Low</option>
                   <option value="H">High</option>
@@ -255,7 +255,7 @@ ${fix}`;
               </div>
               <div>
                 <label className="block text-neutral-500 mb-1">Integrity</label>
-                <select value={i} onChange={(e) => setI(e.target.value as CIA)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-1.5 text-neutral-950">
+                <select value={i} onChange={(e) => setI(e.target.value as CIA)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-1.5 text-neutral-950">
                   <option value="N">None</option>
                   <option value="L">Low</option>
                   <option value="H">High</option>
@@ -263,7 +263,7 @@ ${fix}`;
               </div>
               <div>
                 <label className="block text-neutral-500 mb-1">Availability</label>
-                <select value={a} onChange={(e) => setA(e.target.value as CIA)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-1.5 text-neutral-950">
+                <select value={a} onChange={(e) => setA(e.target.value as CIA)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-1.5 text-neutral-950">
                   <option value="N">None</option>
                   <option value="L">Low</option>
                   <option value="H">High</option>
@@ -278,23 +278,23 @@ ${fix}`;
           <div className="rounded-lg border border-neutral-200 bg-white p-5 space-y-3.5 text-xs">
             <div>
               <label className="block font-medium text-neutral-700 mb-1">Title</label>
-              <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-2 text-neutral-950" />
+              <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-2 text-neutral-950" />
             </div>
             <div>
               <label className="block font-medium text-neutral-700 mb-1">Endpoint</label>
-              <input value={endpoint} onChange={(e) => setEndpoint(e.target.value)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-2 font-mono text-neutral-950" />
+              <input value={endpoint} onChange={(e) => setEndpoint(e.target.value)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-2 font-mono text-neutral-950" />
             </div>
             <div>
               <label className="block font-medium text-neutral-700 mb-1">Steps to Reproduce</label>
-              <textarea rows={4} value={steps} onChange={(e) => setSteps(e.target.value)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-2 text-neutral-950" />
+              <textarea rows={4} value={steps} onChange={(e) => setSteps(e.target.value)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-2 text-neutral-950" />
             </div>
             <div>
               <label className="block font-medium text-neutral-700 mb-1">Impact</label>
-              <textarea rows={2} value={impact} onChange={(e) => setImpact(e.target.value)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-2 text-neutral-950" />
+              <textarea rows={2} value={impact} onChange={(e) => setImpact(e.target.value)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-2 text-neutral-950" />
             </div>
             <div>
               <label className="block font-medium text-neutral-700 mb-1">Remediation</label>
-              <textarea rows={2} value={fix} onChange={(e) => setFix(e.target.value)} className="w-full rounded border border-neutral-300 bg-[#f8f8f6] p-2 text-neutral-950" />
+              <textarea rows={2} value={fix} onChange={(e) => setFix(e.target.value)} className="w-full rounded border border-neutral-300 bg-zinc-50 p-2 text-neutral-950" />
             </div>
           </div>
         </div>

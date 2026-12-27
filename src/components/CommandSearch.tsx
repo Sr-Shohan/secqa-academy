@@ -171,7 +171,7 @@ export function CommandSearch() {
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-neutral-200 bg-[#f8f8f6] px-4 py-2 font-mono text-[10px] text-neutral-400">
+            <div className="flex items-center justify-between border-t border-zinc-200 bg-zinc-50 px-4 py-2 font-mono text-[10px] text-zinc-500">
               <span>↑↓ navigate &middot; ↵ open &middot; esc close</span>
               <span>{results.length} results</span>
             </div>
