@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
+import { CopyButton } from '@/components/CopyButton';
 import { QA_CHECKLIST_ITEMS } from '@/data/checklist';
 import { ModuleCategory } from '@/types/security';
 import { loadProgress, resetProgress, toggleChecklistItem } from '@/lib/progress';
@@ -56,10 +57,16 @@ export default function ChecklistPage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex flex-wrap items-center gap-3">
           <span className="font-mono text-sm font-semibold text-neutral-950">
             {checkedIds.length} / {QA_CHECKLIST_ITEMS.length}
           </span>
+          <CopyButton
+            label="Copy Sign-Off MD"
+            text={`## QA Security Release Sign-Off (${checkedIds.length}/${QA_CHECKLIST_ITEMS.length} Verified)\n\n${QA_CHECKLIST_ITEMS.map(
+              (i) => `- [${checkedIds.includes(i.id) ? 'x' : ' '}] **${i.title}** (${i.severity})`
+            ).join('\n')}`}
+          />
           <button
             type="button"
             onClick={handleReset}

@@ -120,12 +120,22 @@ export function ConceptExplainer({ slug }: { slug: string }) {
           </div>
         </div>
 
-        <p className="text-xs text-neutral-600">
-          <strong className="font-mono uppercase text-[10px] tracking-wider text-neutral-950 mr-2">
-            QA Rule of Thumb:
-          </strong>
-          {concept.qaRuleOfThumb}
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-xs text-neutral-600">
+            <strong className="font-mono uppercase text-[10px] tracking-wider text-neutral-950 mr-2">
+              QA Rule of Thumb:
+            </strong>
+            {concept.qaRuleOfThumb}
+          </p>
+
+          <button
+            type="button"
+            onClick={() => setStep((prev) => (prev === 3 ? 1 : ((prev + 1) as 1 | 2 | 3)))}
+            className="font-mono text-[11px] font-medium text-neutral-950 hover:text-orange-600 cursor-pointer shrink-0"
+          >
+            {step === 3 ? 'Replay Flow ↺' : `Next Step (0${step + 1}) →`}
+          </button>
+        </div>
       </div>
     </section>
   );

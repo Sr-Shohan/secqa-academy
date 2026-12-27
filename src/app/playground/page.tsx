@@ -105,6 +105,39 @@ function PlaygroundContent() {
         {activeLab === 'otp' && <OtpLab onSolved={refreshSolved} />}
         {activeLab === 'csrf' && <CsrfLab onSolved={refreshSolved} />}
       </div>
+
+      {/* Prev / Next Lab Navigation */}
+      <div className="flex items-center justify-between border-t border-neutral-200 pt-5 text-xs">
+        {(() => {
+          const idx = LABS.findIndex((l) => l.id === activeLab);
+          const prev = idx > 0 ? LABS[idx - 1] : null;
+          const next = idx < LABS.length - 1 ? LABS[idx + 1] : null;
+          return (
+            <>
+              {prev ? (
+                <button
+                  type="button"
+                  onClick={() => setActiveLab(prev.id)}
+                  className="font-medium text-neutral-600 hover:text-neutral-950 cursor-pointer"
+                >
+                  &larr; {prev.label}
+                </button>
+              ) : (
+                <span />
+              )}
+              {next && (
+                <button
+                  type="button"
+                  onClick={() => setActiveLab(next.id)}
+                  className="font-medium text-neutral-950 hover:text-orange-600 cursor-pointer"
+                >
+                  Next Lab: {next.label} &rarr;
+                </button>
+              )}
+            </>
+          );
+        })()}
+      </div>
     </div>
   );
 }

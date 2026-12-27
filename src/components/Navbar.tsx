@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { CommandSearch } from '@/components/CommandSearch';
 import { loadProgress, SecQaProgress } from '@/lib/progress';
 import { SECURITY_MODULES } from '@/data/curriculum';
 
@@ -66,6 +67,7 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-3">
+          <CommandSearch />
           <div className="hidden sm:flex items-center gap-2 font-mono text-[11px] text-neutral-500">
             <span>
               {progress.completedModules.length}/{SECURITY_MODULES.length} mod
