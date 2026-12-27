@@ -81,7 +81,7 @@ export default function BurpSuitePage() {
                 )}
               </div>
 
-              <p className="text-sm text-neutral-700 leading-relaxed border-l-2 border-orange-600 pl-4">
+              <p className="text-[15px] text-neutral-700 prose-measure border-l-2 border-orange-600 pl-4">
                 {sec.whyItMatters}
               </p>
 
@@ -94,9 +94,9 @@ export default function BurpSuitePage() {
               {/* Steps */}
               <div className="divide-y divide-neutral-200 border-y border-neutral-200">
                 {sec.steps.map((s, idx) => (
-                  <div key={idx} className="py-3.5">
-                    <div className="text-sm font-semibold text-neutral-950">{s.step}</div>
-                    <p className="mt-1 text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <div key={idx} className="py-4">
+                    <div className="text-[15px] font-semibold text-neutral-950">{s.step}</div>
+                    <p className="mt-1.5 text-sm text-neutral-600 prose-measure">
                       {s.detail}
                     </p>
                   </div>

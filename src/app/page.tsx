@@ -190,35 +190,35 @@ export default function HomePage() {
               <Link
                 key={mod.slug}
                 href={`/learn/${mod.slug}`}
-                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-4 px-2 -mx-2 rounded-md hover:bg-neutral-200/50 transition-colors"
+                className="group flex flex-col sm:flex-row sm:items-start justify-between gap-4 py-5 px-3 -mx-3 rounded-lg hover:bg-white hover:shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-all"
               >
-                <div className="flex items-start gap-4 min-w-0">
-                  <span className="font-mono text-xs text-neutral-400 pt-0.5 shrink-0 w-6">
+                <div className="flex items-start gap-5 min-w-0">
+                  <span className="font-mono tabular-nums text-xs text-neutral-400 pt-1 shrink-0 w-6">
                     {String(mod.id).padStart(2, '0')}
                   </span>
                   <div className="min-w-0">
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <h3 className="text-sm sm:text-[15px] font-semibold text-neutral-950 group-hover:text-orange-600 transition-colors">
+                      <h3 className="text-[15px] sm:text-base font-semibold tracking-[-0.015em] text-neutral-950 group-hover:text-orange-600 transition-colors">
                         {mod.title}
                       </h3>
                       {mod.playgroundLab && (
-                        <span className="font-mono text-[10px] uppercase tracking-wider text-orange-600 border border-orange-600/30 px-1.5 py-0.5 rounded">
+                        <span className="font-mono text-[10px] uppercase tracking-wider text-orange-600 border border-orange-600/30 bg-orange-50/50 px-1.5 py-0.5 rounded">
                           Lab
                         </span>
                       )}
                       {isDone && (
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-neutral-500">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-neutral-600">
                           <Check className="h-3 w-3 text-neutral-950" /> Done
                         </span>
                       )}
                     </div>
-                    <p className="mt-0.5 text-xs sm:text-[13px] text-neutral-500 truncate max-w-2xl">
+                    <p className="mt-1.5 text-[13px] sm:text-sm text-neutral-600 leading-relaxed max-w-2xl">
                       {mod.subtitle}
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-4 pl-10 sm:pl-0 shrink-0 font-mono text-[11px] text-neutral-400">
+                <div className="flex items-center gap-4 pl-11 sm:pl-0 sm:pt-1 shrink-0 font-mono tabular-nums text-[11px] text-neutral-400">
                   <span className="hidden lg:inline">{mod.owaspRef}</span>
                   <span>{mod.level}</span>
                   <span>{mod.estimatedTime}</span>

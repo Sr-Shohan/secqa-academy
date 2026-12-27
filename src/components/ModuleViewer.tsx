@@ -201,33 +201,33 @@ export function ModuleViewer({ moduleData }: ModuleViewerProps) {
             </div>
 
             {/* Concept & QA Relevance */}
-            <section className="grid grid-cols-1 gap-8 md:grid-cols-2">
+            <section className="grid grid-cols-1 gap-8 md:grid-cols-2 rounded-xl border border-neutral-200 bg-white p-6 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
               <div>
-                <h2 className="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-2">
+                <h2 className="font-mono text-[11px] uppercase tracking-wider text-neutral-400 mb-2.5">
                   01 / Concept
                 </h2>
-                <p className="text-sm text-neutral-800 leading-relaxed">{moduleData.whatItIs}</p>
+                <p className="text-[15px] text-neutral-800 prose-measure">{moduleData.whatItIs}</p>
               </div>
               <div>
-                <h2 className="font-mono text-[11px] uppercase tracking-wider text-orange-600 mb-2">
+                <h2 className="font-mono text-[11px] uppercase tracking-wider text-orange-600 mb-2.5">
                   02 / Why QA Cares
                 </h2>
-                <p className="text-sm text-neutral-800 leading-relaxed">{moduleData.whyQaCares}</p>
+                <p className="text-[15px] text-neutral-800 prose-measure">{moduleData.whyQaCares}</p>
               </div>
             </section>
 
             {/* Step-by-Step Procedure */}
-            <section id="steps" className="scroll-mt-24 border-t border-neutral-200 pt-8 space-y-5">
-              <h2 className="text-lg font-semibold tracking-tight text-neutral-950">
+            <section id="steps" className="scroll-mt-24 border-t border-neutral-200 pt-10 space-y-5">
+              <h2 className="text-xl font-semibold tracking-[-0.02em] text-neutral-950">
                 How to Test Step-by-Step
               </h2>
               <div className="divide-y divide-neutral-200 border-t border-neutral-200">
                 {moduleData.howToTest.map((item, idx) => (
-                  <div key={idx} className="py-4 space-y-2">
-                    <h3 className="text-sm font-semibold text-neutral-950">{item.step}</h3>
-                    <p className="text-sm text-neutral-600 leading-relaxed">{item.detail}</p>
+                  <div key={idx} className="py-5 space-y-2.5">
+                    <h3 className="text-[15px] font-semibold text-neutral-950">{item.step}</h3>
+                    <p className="text-[15px] text-neutral-600 prose-measure">{item.detail}</p>
                     {item.example && (
-                      <pre className="overflow-x-auto rounded-md bg-[#141416] px-3.5 py-2.5 font-mono text-xs text-neutral-200">
+                      <pre className="overflow-x-auto rounded-md bg-[#141416] px-4 py-3 font-mono text-xs text-neutral-200 leading-relaxed">
                         {item.example}
                       </pre>
                     )}
