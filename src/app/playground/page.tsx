@@ -2,19 +2,7 @@
 
 import { Suspense, useEffect, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import {
-  CheckCircle2,
-  Code2,
-  Database,
-  ExternalLink,
-  Globe,
-  KeyRound,
-  ShieldCheck,
-  ShoppingCart,
-  Terminal,
-  UserCheck,
-  Zap,
-} from 'lucide-react';
+import { Check } from 'lucide-react';
 import { PlaygroundLabId } from '@/types/security';
 import { loadProgress } from '@/lib/progress';
 import { SqliLab } from '@/components/playground/SqliLab';
@@ -27,16 +15,16 @@ import { SsrfLab } from '@/components/playground/SsrfLab';
 import { OtpLab } from '@/components/playground/OtpLab';
 import { CsrfLab } from '@/components/playground/CsrfLab';
 
-const LABS: Array<{ id: PlaygroundLabId; label: string; icon: typeof Database }> = [
-  { id: 'sqli', label: 'SQL Injection', icon: Database },
-  { id: 'xss', label: 'XSS Sandbox', icon: Code2 },
-  { id: 'idor', label: 'IDOR / Access Control', icon: UserCheck },
-  { id: 'jwt', label: 'JWT Tampering', icon: KeyRound },
-  { id: 'headers', label: 'Security Headers & CORS', icon: ShieldCheck },
-  { id: 'logic', label: 'Business Logic Tamper', icon: ShoppingCart },
-  { id: 'ssrf', label: 'SSRF & Path Traversal', icon: Globe },
-  { id: 'otp', label: 'OTP Brute-Force / Rate Limit', icon: Zap },
-  { id: 'csrf', label: 'CSRF Simulator', icon: ExternalLink },
+const LABS: Array<{ id: PlaygroundLabId; label: string }> = [
+  { id: 'sqli', label: 'SQL Injection' },
+  { id: 'xss', label: 'XSS Sandbox' },
+  { id: 'idor', label: 'IDOR' },
+  { id: 'jwt', label: 'JWT Tamper' },
+  { id: 'headers', label: 'Headers & CORS' },
+  { id: 'logic', label: 'Business Logic' },
+  { id: 'ssrf', label: 'SSRF & Traversal' },
+  { id: 'otp', label: 'OTP Rate Limit' },
+  { id: 'csrf', label: 'CSRF' },
 ];
 
 function PlaygroundContent() {
@@ -56,39 +44,28 @@ function PlaygroundContent() {
   }, []);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      <div className="rounded-2xl border border-slate-800/90 bg-gradient-to-br from-[#0D1528] to-[#080D1A] p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1 text-xs font-medium text-cyan-300 mb-3">
-              <Terminal className="h-3.5 w-3.5" />
-              <span>100% Safe In-Browser Simulation</span>
-            </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Interactive Security Testing Playground
-            </h1>
-            <p className="mt-1.5 text-sm text-slate-300 max-w-2xl">
-              Practice finding real vulnerabilities safely. Toggle between{' '}
-              <span className="text-rose-300 font-medium">Vulnerable Mode</span> and{' '}
-              <span className="text-emerald-300 font-medium">Secure Mode</span> in every lab.
-            </p>
-          </div>
-
-          <div className="rounded-xl border border-slate-800 bg-slate-900/90 px-4 py-2.5 text-right">
-            <span className="block text-[11px] uppercase tracking-wider text-slate-400">
-              Labs Solved
-            </span>
-            <span className="font-mono text-xl font-bold text-emerald-400">
-              {solvedLabs.length} / {LABS.length}
-            </span>
-          </div>
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 space-y-8">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-6">
+        <div>
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+            In-Browser Sandbox &middot; Zero Risk
+          </p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-neutral-950">
+            Security Playground
+          </h1>
+          <p className="mt-2 text-sm text-neutral-600 max-w-xl">
+            Practice nine real web vulnerabilities safely. Toggle between Vulnerable and Secure modes in every lab.
+          </p>
         </div>
-      </div>
 
-      {/* Lab Selector Tabs */}
+        <div className="font-mono text-sm font-semibold text-neutral-950">
+          {solvedLabs.length} / {LABS.length} <span className="text-neutral-400 font-normal">solved</span>
+        </div>
+      </header>
+
+      {/* Minimal Tab Strip */}
       <div className="flex flex-wrap gap-2">
-        {LABS.map((lab) => {
-          const Icon = lab.icon;
+        {LABS.map((lab, i) => {
           const active = activeLab === lab.id;
           const solved = solvedLabs.includes(lab.id);
           return (
@@ -96,22 +73,24 @@ function PlaygroundContent() {
               key={lab.id}
               type="button"
               onClick={() => setActiveLab(lab.id)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-semibold border transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                 active
-                  ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300 shadow-sm shadow-emerald-500/10'
-                  : 'border-slate-800 bg-[#0B1120] text-slate-300 hover:border-slate-700 hover:text-white'
+                  ? 'border-neutral-950 bg-neutral-950 text-white'
+                  : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-950'
               }`}
             >
-              <Icon className="h-4 w-4" />
+              <span className={`font-mono text-[10px] ${active ? 'text-orange-400' : 'text-neutral-400'}`}>
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <span>{lab.label}</span>
-              {solved && <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />}
+              {solved && <Check className="h-3 w-3 text-emerald-400" />}
             </button>
           );
         })}
       </div>
 
-      {/* Active Lab Container */}
-      <div className="rounded-2xl border border-slate-800/90 bg-[#0B1120] p-6 sm:p-8">
+      {/* High-Contrast Matte Ink Workbench */}
+      <div className="rounded-xl border border-neutral-800 bg-[#111318] p-5 sm:p-7 text-slate-100 shadow-sm">
         {activeLab === 'sqli' && <SqliLab onSolved={refreshSolved} />}
         {activeLab === 'xss' && <XssLab onSolved={refreshSolved} />}
         {activeLab === 'idor' && <IdorLab onSolved={refreshSolved} />}
@@ -130,8 +109,8 @@ export default function PlaygroundPage() {
   return (
     <Suspense
       fallback={
-        <div className="mx-auto max-w-7xl px-4 py-16 text-sm text-slate-400">
-          Loading Security Playground...
+        <div className="mx-auto max-w-6xl px-4 py-16 font-mono text-xs text-neutral-500">
+          Loading playground...
         </div>
       }
     >

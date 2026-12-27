@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Award, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 
 interface QuizQuestion {
   id: number;
@@ -35,7 +35,7 @@ const CEH_QUESTIONS: QuizQuestion[] = [
     question: 'In Nmap, what does the -sV flag do?',
     options: ['Scans IPv6 addresses only', 'Detects service and version info on open ports', 'Disables DNS resolution', 'Performs a ping sweep'],
     correct: 1,
-    explanation: '-sV probes open ports to determine the exact application and version running (e.g., nginx 1.24, OpenSSH 8.9).',
+    explanation: '-sV probes open ports to determine the exact application and version running.',
   },
   {
     id: 4,
@@ -51,7 +51,7 @@ const CEH_QUESTIONS: QuizQuestion[] = [
     question: 'Entering {{7*7}} in a PDF invoice title outputs "49". What vulnerability is this?',
     options: ['Reflected XSS', 'Server-Side Template Injection (SSTI)', 'LDAP Injection', 'Open Redirect'],
     correct: 1,
-    explanation: 'When a server-side template engine evaluates {{7*7}} to 49, attacker input is executed as template code (often escalatable to RCE).',
+    explanation: 'When a server-side template engine evaluates {{7*7}} to 49, attacker input is executed as template code.',
   },
   {
     id: 6,
@@ -72,7 +72,7 @@ const CEH_QUESTIONS: QuizQuestion[] = [
       'decode() deletes the user’s session',
     ],
     correct: 1,
-    explanation: 'JWT payloads are merely Base64URL-encoded. Without jwt.verify(), an attacker can alter any claim and the server blindly trusts it.',
+    explanation: 'JWT payloads are merely Base64URL-encoded. Without jwt.verify(), an attacker can alter any claim.',
   },
   {
     id: 8,
@@ -85,7 +85,7 @@ const CEH_QUESTIONS: QuizQuestion[] = [
       'http://255.255.255.255',
     ],
     correct: 1,
-    explanation: '169.254.169.254 is the link-local cloud metadata service that can expose temporary IAM credentials if SSRF is unmitigated.',
+    explanation: '169.254.169.254 is the link-local cloud metadata service that can expose temporary IAM credentials.',
   },
   {
     id: 9,
@@ -111,7 +111,7 @@ const CEH_QUESTIONS: QuizQuestion[] = [
       'Report the bug on Twitter/X',
     ],
     correct: 1,
-    explanation: 'Testing without explicit authorization or outside the defined Bug Bounty scope is illegal and violates CEH ethics.',
+    explanation: 'Testing without explicit authorization or outside the defined Bug Bounty scope violates CEH ethics and law.',
   },
   {
     id: 11,
@@ -124,7 +124,7 @@ const CEH_QUESTIONS: QuizQuestion[] = [
       'Use HTTP GET instead of POST',
     ],
     correct: 1,
-    explanation: 'Parallel requests hit the check-then-update window at the exact same millisecond, exposing missing DB locks.',
+    explanation: 'Parallel requests hit the check-then-update window simultaneously, exposing missing DB locks.',
   },
   {
     id: 12,
@@ -132,7 +132,7 @@ const CEH_QUESTIONS: QuizQuestion[] = [
     question: 'A subdomain blog.target.com has a CNAME pointing to an unclaimed S3 bucket or GitHub Pages site. What attack is possible?',
     options: ['ARP Spoofing', 'Subdomain Takeover', 'SQL Injection', 'Buffer Overflow'],
     correct: 1,
-    explanation: 'An attacker can claim the dangling third-party resource and host phishing or XSS content on the company’s official subdomain.',
+    explanation: 'An attacker can claim the dangling third-party resource and host content on the company’s official subdomain.',
   },
 ];
 
@@ -144,83 +144,68 @@ export default function CehQuizPage() {
   const scorePct = answeredCount > 0 ? Math.round((correctCount / answeredCount) * 100) : 0;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      <div className="rounded-2xl border border-slate-800/90 bg-gradient-to-br from-[#0D1528] to-[#080D1A] p-6 sm:p-8 flex flex-wrap items-center justify-between gap-4">
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 space-y-10">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-neutral-200 pb-6">
         <div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1 text-xs font-medium text-amber-300 mb-3">
-            <Award className="h-3.5 w-3.5" />
-            <span>CEH &amp; Bug Bounty Practice Exam</span>
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-            CEH &amp; AppSec Quiz Arena
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+            Practice Assessment
+          </p>
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-neutral-950">
+            CEH &amp; AppSec Quiz
           </h1>
-          <p className="mt-1.5 text-sm text-slate-300">
-            Test your readiness across Footprinting, Nmap Scanning, Web/API Hacking, Auth/Crypto, and Ethics.
+          <p className="mt-2 text-sm text-neutral-600">
+            Core CEH domains, Nmap, Web/API vulnerabilities, and Bug Bounty ethics.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-900 px-4 py-2 text-center">
-            <span className="block text-[10px] uppercase tracking-wider text-slate-400">Score</span>
-            <span className="font-mono text-lg font-bold text-emerald-400">
-              {correctCount}/{CEH_QUESTIONS.length} ({scorePct}%)
-            </span>
-          </div>
+        <div className="flex items-center gap-4">
+          <span className="font-mono text-sm font-semibold text-neutral-950">
+            {correctCount}/{CEH_QUESTIONS.length}{' '}
+            <span className="text-neutral-400 font-normal">({scorePct}%)</span>
+          </span>
           <button
             type="button"
             onClick={() => setAnswers({})}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2.5 text-xs text-slate-300 hover:text-white cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-neutral-700 hover:border-neutral-950 cursor-pointer"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
           </button>
         </div>
-      </div>
+      </header>
 
-      <div className="space-y-5">
+      <div className="divide-y divide-neutral-200 border-b border-neutral-200">
         {CEH_QUESTIONS.map((q) => {
           const chosen = answers[q.id];
           const isAnswered = chosen !== undefined;
           return (
-            <div
-              key={q.id}
-              className="rounded-2xl border border-slate-800/90 bg-[#0B1120] p-6 space-y-4"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span className="rounded bg-slate-800 px-2.5 py-0.5 font-mono text-[11px] text-cyan-300">
-                  Q{String(q.id).padStart(2, '0')} • {q.domain}
+            <div key={q.id} className="py-8 space-y-4">
+              <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
+                <span className="text-neutral-400">
+                  {String(q.id).padStart(2, '0')} / {q.domain}
                 </span>
-                {isAnswered &&
-                  (chosen === q.correct ? (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400">
-                      <CheckCircle2 className="h-4 w-4" /> Correct
-                    </span>
-                  ) : (
-                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-rose-400">
-                      <XCircle className="h-4 w-4" /> Incorrect
-                    </span>
-                  ))}
+                {isAnswered && (
+                  <span className={chosen === q.correct ? 'text-neutral-950 font-semibold' : 'text-orange-600 font-semibold'}>
+                    {chosen === q.correct ? 'Correct' : 'Incorrect'}
+                  </span>
+                )}
               </div>
 
-              <h3 className="text-sm sm:text-base font-bold text-white">{q.question}</h3>
+              <h3 className="text-base font-semibold text-neutral-950">{q.question}</h3>
 
               <div className="space-y-2">
                 {q.options.map((opt, idx) => {
-                  let cls =
-                    'border-slate-800 bg-[#070B16] text-slate-300 hover:border-slate-700';
+                  let cls = 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-900';
                   if (isAnswered) {
-                    if (idx === q.correct) {
-                      cls = 'border-emerald-500/60 bg-emerald-500/15 text-emerald-200';
-                    } else if (idx === chosen) {
-                      cls = 'border-rose-500/60 bg-rose-500/15 text-rose-200';
-                    }
+                    if (idx === q.correct) cls = 'border-neutral-950 bg-neutral-950 text-white';
+                    else if (idx === chosen) cls = 'border-orange-600 bg-orange-50 text-orange-900';
                   }
                   return (
                     <button
                       key={idx}
                       type="button"
                       onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: idx }))}
-                      className={`w-full text-left rounded-xl border px-4 py-2.5 text-xs sm:text-sm transition-all cursor-pointer ${cls}`}
+                      className={`w-full text-left rounded-md border px-4 py-2.5 text-sm transition-colors cursor-pointer ${cls}`}
                     >
                       {opt}
                     </button>
@@ -229,10 +214,9 @@ export default function CehQuizPage() {
               </div>
 
               {isAnswered && (
-                <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3.5 text-xs text-slate-300 leading-relaxed">
-                  <strong className="text-emerald-400">Explanation: </strong>
+                <p className="text-xs text-neutral-600 leading-relaxed pl-3 border-l-2 border-neutral-950">
                   {q.explanation}
-                </div>
+                </p>
               )}
             </div>
           );

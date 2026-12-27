@@ -4,9 +4,9 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 
 export const metadata: Metadata = {
-  title: 'SecQA Lab — Application Security Testing for QA Engineers',
+  title: 'SecQA — Application Security Testing Manual & Lab',
   description:
-    'Interactive, section-by-section application security testing curriculum and hands-on playground built for QA engineers.',
+    'Minimalist application security testing curriculum, Burp Suite field guide, and interactive playground for QA engineers.',
 };
 
 export default function RootLayout({
@@ -15,8 +15,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased dark">
-      <body className="min-h-full flex flex-col bg-[#060913] text-slate-100 selection:bg-emerald-500/30 selection:text-emerald-200">
+    <html lang="en" className="h-full antialiased">
+      <body className="min-h-full flex flex-col bg-[#f8f8f6] text-[#111111]">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
