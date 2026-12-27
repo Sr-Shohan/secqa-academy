@@ -150,10 +150,10 @@ export default function HomePage() {
                 <span>Hands-On Playground</span>
               </div>
               <div className="mt-2 text-2xl font-bold text-white">
-                {progress.solvedLabs.length} / 6 Labs Solved
+                {progress.solvedLabs.length} / 9 Labs Solved
               </div>
               <p className="mt-1 text-xs text-slate-400">
-                SQLi, XSS, IDOR, JWT, Headers & Business Logic
+                SQLi, XSS, IDOR, JWT, Headers, Logic, SSRF, OTP &amp; CSRF
               </p>
             </div>
 

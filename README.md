@@ -17,13 +17,24 @@
   - Written specifically for QA Engineers, Bug Bounty beginners, and CEH candidates.
   - Every module includes: **What Is It?**, **Why QA Engineers Care**, **Step-by-Step Testing Instructions**, **QA Test Cases (Input / Expected / Red Flag)**, **Copyable Payloads**, **Vulnerable vs. Secure Code**, and a **Knowledge Check Quiz**.
 - **Interactive Security Testing Playground (`/playground`)**
-  - 100% safe, client-side simulated labs with a **Vulnerable Mode vs. Secure Mode** toggle:
+  - 9 safe, client-side simulated labs with a **Vulnerable Mode vs. Secure Mode** toggle:
     1. **SQL Injection Lab** — Live SQL query visualizer & auth bypass practice.
     2. **XSS Sandbox** — Safe in-browser XSS detection & output-encoding comparison.
     3. **IDOR & Access Control Lab** — Simulated REST API inspector for horizontal/vertical IDOR.
     4. **JWT Tampering Lab** — Live JWT claim decoder (`role: admin`, `alg: none`) & signature verification tester.
     5. **Security Headers & CORS Analyzer** — Interactive HTTP response header hardening scorer (0–100).
     6. **Business Logic & Checkout Tamper Lab** — Intercept and tamper with `unitPrice` and `quantity` payloads.
+    7. **SSRF & Path Traversal Lab** — Test AWS metadata (`169.254.169.254`), localhost, and `../../../../etc/passwd`.
+    8. **OTP Brute-Force & Rate-Limit Lab** — Simulate Burp Intruder bursts vs. `429 Too Many Requests` lockouts.
+    9. **CSRF Simulator Lab** — Test cross-site form submission vs. `SameSite=Strict` + Anti-CSRF tokens.
+- **Dedicated Burp Suite Learning Path (`/burp-suite`)**
+  - 7 step-by-step sections with annotated Burp Suite UI screenshots and real HTTP request/response examples.
+- **CVSS v3.1 Bug Report Builder (`/report-builder`)**
+  - Live CVSS v3.1 calculator + instant Markdown generator for **HackerOne/Bugcrowd** and **Jira Security Tickets**.
+- **Payloads, Commands & Playwright Vault (`/cheatsheets`)**
+  - Searchable one-click-copy payloads, Nmap/CEH commands, Google Dorks, and **Playwright automated security assertions**.
+- **CEH & AppSec Exam Quiz Arena (`/ceh-quiz`)**
+  - Interactive practice exam with live score tracking and explanations.
 - **20-Point Pre-Release QA Security Checklist (`/checklist`)**
   - Filterable by category (`Foundations`, `Auth & Access`, `Injection & XSS`, `API & Logic`, `Config & Ops`, `CEH & Bug Bounty`).
 - **Automatic Progress Tracking**

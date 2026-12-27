@@ -8,7 +8,16 @@ export type ModuleCategory =
   | 'Config & Ops'
   | 'CEH & Bug Bounty';
 
-export type PlaygroundLabId = 'sqli' | 'xss' | 'idor' | 'jwt' | 'headers' | 'logic';
+export type PlaygroundLabId =
+  | 'sqli'
+  | 'xss'
+  | 'idor'
+  | 'jwt'
+  | 'headers'
+  | 'logic'
+  | 'ssrf'
+  | 'otp'
+  | 'csrf';
 
 export interface TestStep {
   step: string;

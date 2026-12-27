@@ -6,11 +6,14 @@ import {
   CheckCircle2,
   Code2,
   Database,
+  ExternalLink,
+  Globe,
   KeyRound,
   ShieldCheck,
   ShoppingCart,
   Terminal,
   UserCheck,
+  Zap,
 } from 'lucide-react';
 import { PlaygroundLabId } from '@/types/security';
 import { loadProgress } from '@/lib/progress';
@@ -20,6 +23,9 @@ import { IdorLab } from '@/components/playground/IdorLab';
 import { JwtLab } from '@/components/playground/JwtLab';
 import { HeadersLab } from '@/components/playground/HeadersLab';
 import { LogicLab } from '@/components/playground/LogicLab';
+import { SsrfLab } from '@/components/playground/SsrfLab';
+import { OtpLab } from '@/components/playground/OtpLab';
+import { CsrfLab } from '@/components/playground/CsrfLab';
 
 const LABS: Array<{ id: PlaygroundLabId; label: string; icon: typeof Database }> = [
   { id: 'sqli', label: 'SQL Injection', icon: Database },
@@ -28,6 +34,9 @@ const LABS: Array<{ id: PlaygroundLabId; label: string; icon: typeof Database }>
   { id: 'jwt', label: 'JWT Tampering', icon: KeyRound },
   { id: 'headers', label: 'Security Headers & CORS', icon: ShieldCheck },
   { id: 'logic', label: 'Business Logic Tamper', icon: ShoppingCart },
+  { id: 'ssrf', label: 'SSRF & Path Traversal', icon: Globe },
+  { id: 'otp', label: 'OTP Brute-Force / Rate Limit', icon: Zap },
+  { id: 'csrf', label: 'CSRF Simulator', icon: ExternalLink },
 ];
 
 function PlaygroundContent() {
@@ -109,6 +118,9 @@ function PlaygroundContent() {
         {activeLab === 'jwt' && <JwtLab onSolved={refreshSolved} />}
         {activeLab === 'headers' && <HeadersLab onSolved={refreshSolved} />}
         {activeLab === 'logic' && <LogicLab onSolved={refreshSolved} />}
+        {activeLab === 'ssrf' && <SsrfLab onSolved={refreshSolved} />}
+        {activeLab === 'otp' && <OtpLab onSolved={refreshSolved} />}
+        {activeLab === 'csrf' && <CsrfLab onSolved={refreshSolved} />}
       </div>
     </div>
   );

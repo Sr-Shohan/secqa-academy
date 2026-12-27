@@ -11,15 +11,24 @@ export function Footer() {
             <strong className="text-slate-200">SecQA Lab</strong> — Practical Application Security Testing for QA Engineers
           </span>
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center gap-5">
           <Link href="/burp-suite" className="hover:text-amber-300 transition-colors">
-            Burp Suite Path
+            Burp Suite
           </Link>
           <Link href="/playground" className="hover:text-emerald-300 transition-colors">
-            Interactive Playground
+            Playground
+          </Link>
+          <Link href="/cheatsheets" className="hover:text-cyan-300 transition-colors">
+            Payloads &amp; Playwright
+          </Link>
+          <Link href="/report-builder" className="hover:text-emerald-300 transition-colors">
+            CVSS Report Builder
+          </Link>
+          <Link href="/ceh-quiz" className="hover:text-amber-300 transition-colors">
+            CEH Quiz
           </Link>
           <Link href="/checklist" className="hover:text-emerald-300 transition-colors">
-            QA Security Checklist
+            QA Checklist
           </Link>
         </div>
       </div>
