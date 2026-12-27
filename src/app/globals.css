@@ -115,6 +115,42 @@ a {
   animation: secqa-soft-fade 0.35s ease-out both;
 }
 
+@keyframes secqa-drop-dot {
+  0% {
+    top: 0%;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+
+@keyframes secqa-bounce-dot {
+  0%, 100% {
+    top: 10%;
+    opacity: 0.9;
+  }
+  50% {
+    top: 78%;
+    opacity: 1;
+  }
+}
+
+.animate-drop-dot {
+  animation: secqa-drop-dot 1.5s linear infinite;
+}
+
+.animate-bounce-dot {
+  animation: secqa-bounce-dot 1.3s ease-in-out infinite;
+}
+
 .bg-diagram-dots {
   background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
   background-size: 18px 18px;
@@ -123,7 +159,9 @@ a {
 @media (prefers-reduced-motion: reduce) {
   .animate-flow-dash,
   .animate-pulse-ring,
-  .animate-soft-fade {
+  .animate-soft-fade,
+  .animate-drop-dot,
+  .animate-bounce-dot {
     animation: none;
   }
 }

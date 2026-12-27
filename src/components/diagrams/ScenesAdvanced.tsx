@@ -14,7 +14,7 @@ export function PipelineGateScene({ isVuln, playing, id }: SceneProps) {
     { x: 502, label: 'npm audit', sub: 'CVEs' },
   ];
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-pipe`} d="M 146 110 L 626 110" />
       </defs>
@@ -60,7 +60,7 @@ export function FanoutReconScene({ isVuln, playing, id }: SceneProps) {
     { y: 174, name: 'old-blog.target.com', status: isVuln ? 'Dangling CNAME!' : 'Removed', hot: true },
   ];
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <rect x="28" y="76" width="150" height="68" rx="10" fill="#171a21" stroke="#3f3f46" />
       <text x="103" y="104" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="600">crt.sh + Dorks</text>
       <text x="103" y="122" textAnchor="middle" fill="#93c5fd" fontSize="9" fontFamily="ui-monospace, monospace">0 packets to target</text>
@@ -99,7 +99,7 @@ export function RadarPortsScene({ isVuln, playing }: SceneProps) {
     { x: 616, y: 146, p: ':6379', st: isVuln ? 'OPEN Redis!' : 'Filtered', risk: true },
   ];
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       {/* Sonar Radar */}
       <g transform="translate(150, 110)">
         <circle r="24" fill="#171a21" stroke="#3f3f46" />
@@ -130,7 +130,7 @@ export function RadarPortsScene({ isVuln, playing }: SceneProps) {
 /* 13. OAuth Fork — Auth code forks toward attacker domain */
 export function OauthForkScene({ isVuln, playing, id }: SceneProps) {
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-good`} d="M 380 110 C 460 110, 480 56, 560 56" />
         <path id={`${id}-evil`} d="M 380 110 C 460 110, 480 164, 560 164" />
@@ -174,7 +174,7 @@ export function OauthForkScene({ isVuln, playing, id }: SceneProps) {
 /* 14. SSTI Eval — Expression transforms inside Template Box */
 export function SstiEvalScene({ isVuln, playing }: SceneProps) {
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <rect x="34" y="72" width="164" height="76" rx="10" fill="#171a21" stroke="#3f3f46" />
       <text x="116" y="102" textAnchor="middle" fill="#a3a3a3" fontSize="9.5" fontFamily="ui-monospace, monospace">USER TITLE INPUT</text>
       <text x="116" y="125" textAnchor="middle" fill="#fdba74" fontSize="14" fontWeight="700" fontFamily="ui-monospace, monospace">{`{{ 7 * 7 }}`}</text>
@@ -205,7 +205,7 @@ export function SstiEvalScene({ isVuln, playing }: SceneProps) {
 export function ParallelRaceScene({ isVuln, playing, id }: SceneProps) {
   const lanes = [0, 1, 2, 3, 4];
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       {/* Vertical Atomic Lock Gate */}
       <line x1="420" y1="22" x2="420" y2="196" stroke={isVuln ? 'rgba(234,88,12,0.4)' : '#10b981'} strokeWidth="2.5" strokeDasharray={isVuln ? '6 6' : 'none'} />
       <text x="420" y="16" textAnchor="middle" fill={isVuln ? '#fb923c' : '#6ee7b7'} fontSize="9.5" fontWeight="700" fontFamily="ui-monospace, monospace">
@@ -242,7 +242,7 @@ export function ParallelRaceScene({ isVuln, playing, id }: SceneProps) {
 export function OtpBurstScene({ isVuln, playing }: SceneProps) {
   const guesses = ['0479', '0480', '0481', '0482', '0483'];
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       {guesses.map((code, i) => {
         const y = 38 + i * 34;
         const blocked = !isVuln && i >= 3;
@@ -270,7 +270,7 @@ export function OtpBurstScene({ isVuln, playing }: SceneProps) {
 export function TriageFlowScene({ isVuln, playing, id }: SceneProps) {
   const steps = ['1. Scope', '2. Test A/B', '3. CVSS + cURL', '4. Triaged'];
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs><path id={`${id}-tri`} d="M 100 110 L 660 110" /></defs>
       <line x1="100" y1="110" x2="660" y2="110" stroke={isVuln ? '#ea580c' : '#10b981'} strokeWidth="2" strokeDasharray="6 6" className={dash(playing)} />
       {steps.map((s, i) => {
@@ -298,7 +298,7 @@ export function TriageFlowScene({ isVuln, playing, id }: SceneProps) {
 export function MitmProxyScene({ isVuln, playing, id }: SceneProps) {
   const c = isVuln ? '#ea580c' : '#10b981';
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-fwd`} d="M 164 84 L 310 84 L 450 84 L 594 84" />
         <path id={`${id}-ret`} d="M 594 136 L 450 136 L 310 136 L 164 136" />

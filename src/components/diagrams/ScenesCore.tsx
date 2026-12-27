@@ -15,7 +15,7 @@ const dash = (playing: boolean) =>
 export function ClientBypassScene({ isVuln, playing, id }: SceneProps) {
   const c = isVuln ? '#ea580c' : '#10b981';
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-ui`} d="M 150 135 L 290 135" />
         <path id={`${id}-bypass`} d="M 130 112 Q 300 22 470 112" />
@@ -43,7 +43,7 @@ export function ClientBypassScene({ isVuln, playing, id }: SceneProps) {
         strokeDasharray="7 7"
         className={dash(playing)}
       />
-      <rect x="234" y="42" width="136" height="22" rx="11" fill="#0b0d11" stroke={c} />
+      <rect x="216" y="42" width="172" height="22" rx="11" fill="#0b0d11" stroke={c} />
       <text x="302" y="56" textAnchor="middle" fill={isVuln ? '#fdba74' : '#6ee7b7'} fontSize="9.2" fontFamily="ui-monospace, monospace">
         cURL skips UI completely
       </text>
@@ -88,7 +88,7 @@ export function ClientBypassScene({ isVuln, playing, id }: SceneProps) {
 export function TokenForgeScene({ isVuln, playing, id }: SceneProps) {
   const c = isVuln ? '#ea580c' : '#10b981';
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-sigdrop`} d="M 326 116 L 326 184" />
         <path id={`${id}-tok`} d="M 390 98 L 510 98" />
@@ -181,7 +181,7 @@ export function TokenForgeScene({ isVuln, playing, id }: SceneProps) {
 /* 3. Keycard IDOR — Two parallel tenant lanes, diagonal track-switch! */
 export function KeycardIdorScene({ isVuln, playing, id }: SceneProps) {
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-cross`} d="M 180 68 C 300 68, 320 156, 520 156" />
         <path id={`${id}-steal`} d="M 520 156 C 360 156, 300 100, 180 78" />
@@ -252,7 +252,7 @@ export function KeycardIdorScene({ isVuln, playing, id }: SceneProps) {
 /* 4. SQL Injection — Syntax Breakout vs Locked $1 Slot */
 export function SyntaxSplitScene({ isVuln, playing, id }: SceneProps) {
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-sqli`} d="M 380 42 L 380 86" />
         <path id={`${id}-ok`} d="M 480 120 L 580 120" />
@@ -315,7 +315,7 @@ export function SyntaxSplitScene({ isVuln, playing, id }: SceneProps) {
 export function TriangleXssScene({ isVuln, playing, id }: SceneProps) {
   const c = isVuln ? '#ea580c' : '#10b981';
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-in`} d="M 150 110 L 306 110" />
         <path id={`${id}-v1`} d="M 426 98 L 570 46" />
@@ -373,7 +373,7 @@ export function TriangleXssScene({ isVuln, playing, id }: SceneProps) {
 /* 6. CSRF — U-shaped bounce carrying ambient Cookie badge */
 export function CrossOriginCsrfScene({ isVuln, playing, id }: SceneProps) {
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-trap`} d="M 160 66 Q 270 155 340 162" />
         <path id={`${id}-forge`} d="M 420 162 Q 490 155 600 66" />
@@ -429,7 +429,7 @@ export function CrossOriginCsrfScene({ isVuln, playing, id }: SceneProps) {
 /* 7. Price Tamper — Scale / Comparison between Client JSON and DB Truth */
 export function PriceTamperScene({ isVuln, playing }: SceneProps) {
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       {/* Left: Client Payload */}
       <rect x="34" y="44" width="210" height="132" rx="10" fill="#171a21" stroke="#ea580c" strokeWidth="1.5" />
       <text x="139" y="70" textAnchor="middle" fill="#fdba74" fontSize="10" fontFamily="ui-monospace, monospace">CLIENT JSON (UNTRUSTED)</text>
@@ -469,7 +469,7 @@ export function PriceTamperScene({ isVuln, playing }: SceneProps) {
 /* 8. SSRF Pivot — Sharp 90° L-turn downward behind the DMZ firewall! */
 export function PivotSsrfScene({ isVuln, playing, id }: SceneProps) {
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       <defs>
         <path id={`${id}-l`} d="M 164 62 L 380 62 L 380 158 L 534 158" />
         <path id={`${id}-enter`} d="M 164 62 L 310 62" />
@@ -525,7 +525,7 @@ export function PivotSsrfScene({ isVuln, playing, id }: SceneProps) {
 export function ShieldStackScene({ isVuln, playing }: SceneProps) {
   const shields = ['HSTS', 'nosniff', 'X-Frame', 'CSP', 'CORS'];
   return (
-    <svg viewBox="0 0 760 220" className="w-full min-w-[600px] h-auto select-none">
+    <svg viewBox="0 0 760 220" className="w-full h-auto block select-none">
       {/* Threats incoming */}
       {['Downgrade', 'MIME Sniff', 'Clickjack', 'Inline XSS', 'Evil Origin'].map((t, i) => {
         const y = 38 + i * 36;
