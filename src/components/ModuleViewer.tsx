@@ -173,12 +173,12 @@ export function ModuleViewer({ moduleData }: ModuleViewerProps) {
 
               {/* In-page quick anchors + Playground CTA */}
               <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-neutral-500">
+                <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] text-neutral-500 w-full sm:w-auto pb-1 sm:pb-0">
                   {IN_PAGE_LINKS.map((l) => (
                     <a
                       key={l.href}
                       href={l.href}
-                      className="hover:text-neutral-950 underline-offset-4 hover:underline"
+                      className="shrink-0 whitespace-nowrap hover:text-neutral-950 underline-offset-4 hover:underline"
                     >
                       {l.label}
                     </a>

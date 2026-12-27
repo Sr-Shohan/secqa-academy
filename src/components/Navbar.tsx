@@ -88,7 +88,11 @@ export function Navbar() {
       </div>
 
       {mobileOpen && (
-        <div className="md:hidden border-t border-neutral-200 bg-[#f8f8f6] px-4 py-3 space-y-1">
+        <div className="md:hidden border-t border-neutral-200 bg-[#f8f8f6] px-4 py-3 space-y-1 shadow-lg">
+          <div className="flex items-center justify-between pb-2 mb-2 border-b border-neutral-200 font-mono text-[11px] text-neutral-500">
+            <span>{progress.completedModules.length}/{SECURITY_MODULES.length} modules done</span>
+            <span>{progress.solvedLabs.length}/9 labs solved</span>
+          </div>
           {NAV_LINKS.map((item) => {
             const active = isActive(item.href);
             return (
@@ -96,8 +100,8 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className={`block py-2 text-sm ${
-                  active ? 'text-neutral-950 font-semibold' : 'text-neutral-600'
+                className={`block py-2.5 text-sm rounded px-2 ${
+                  active ? 'text-neutral-950 font-semibold bg-neutral-200/60' : 'text-neutral-600'
                 }`}
               >
                 {item.label}

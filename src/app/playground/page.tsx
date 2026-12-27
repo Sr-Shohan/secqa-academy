@@ -66,8 +66,8 @@ function PlaygroundContent() {
         </div>
       </header>
 
-      {/* Minimal Tab Strip */}
-      <div className="flex flex-wrap gap-2">
+      {/* Minimal Tab Strip (single swipeable row on mobile) */}
+      <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-2 -mx-4 px-4 sm:mx-0 sm:px-0 pb-1">
         {LABS.map((lab, i) => {
           const active = activeLab === lab.id;
           const solved = solvedLabs.includes(lab.id);
@@ -76,7 +76,7 @@ function PlaygroundContent() {
               key={lab.id}
               type="button"
               onClick={() => setActiveLab(lab.id)}
-              className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap inline-flex items-center gap-2 rounded-md px-3 py-2 sm:py-1.5 text-xs font-medium border transition-colors cursor-pointer ${
                 active
                   ? 'border-neutral-950 bg-neutral-950 text-white'
                   : 'border-neutral-300 bg-white text-neutral-700 hover:border-neutral-950'
@@ -99,7 +99,7 @@ function PlaygroundContent() {
       <LabExplainer labId={activeLab} />
 
       {/* High-Contrast Matte Ink Workbench */}
-      <div className="rounded-xl border border-neutral-800 bg-[#111318] p-5 sm:p-7 text-slate-100 shadow-sm">
+      <div className="rounded-xl border border-neutral-800 bg-[#111318] p-4 sm:p-7 text-slate-100 shadow-sm">
         {activeLab === 'sqli' && <SqliLab onSolved={refreshSolved} />}
         {activeLab === 'xss' && <XssLab onSolved={refreshSolved} />}
         {activeLab === 'idor' && <IdorLab onSolved={refreshSolved} />}

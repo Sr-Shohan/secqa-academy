@@ -194,13 +194,13 @@ export default function CheatSheetsPage() {
         </div>
       </header>
 
-      <div className="flex flex-wrap gap-x-5 gap-y-2 border-b border-neutral-200 pb-3">
+      <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-x-5 gap-y-2 border-b border-neutral-200 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
         {CATEGORIES.map((c) => (
           <button
             key={c}
             type="button"
             onClick={() => setCategory(c)}
-            className={`text-xs transition-colors cursor-pointer ${
+            className={`shrink-0 whitespace-nowrap text-xs transition-colors cursor-pointer ${
               category === c
                 ? 'font-semibold text-neutral-950 underline decoration-orange-600 decoration-2 underline-offset-[13px]'
                 : 'text-neutral-500 hover:text-neutral-950'

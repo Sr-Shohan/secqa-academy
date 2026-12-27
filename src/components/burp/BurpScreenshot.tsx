@@ -70,7 +70,7 @@ function BurpWindowChrome({
       )}
 
       {/* Content */}
-      <div className="p-4 text-xs">{children}</div>
+      <div className="p-3 sm:p-4 text-xs overflow-x-auto no-scrollbar">{children}</div>
 
       <figcaption className="border-t border-slate-800/80 bg-[#0D1017] px-4 py-2.5 text-[11px] text-slate-400">
         {caption}

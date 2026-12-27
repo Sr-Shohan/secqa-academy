@@ -39,6 +39,28 @@ export default function BurpSuitePage() {
       {/* Animated MITM Proxy Architecture Diagram */}
       <SecurityDiagram spec={BURP_OVERVIEW_DIAGRAM} />
 
+      {/* Mobile Quick Section Switcher */}
+      <div className="lg:hidden">
+        <label className="block font-mono text-[10px] uppercase tracking-wider text-neutral-400 mb-1.5">
+          Jump to Burp Section
+        </label>
+        <select
+          value={activeSlug}
+          onChange={(e) => {
+            const slug = e.target.value;
+            setActiveSlug(slug);
+            document.getElementById(slug)?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className="w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950"
+        >
+          {BURP_SECTIONS.map((sec) => (
+            <option key={sec.slug} value={sec.slug}>
+              {sec.title}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
         <aside className="hidden lg:block lg:col-span-3">
           <div className="sticky top-20 space-y-1 border-l border-neutral-200 pl-3">

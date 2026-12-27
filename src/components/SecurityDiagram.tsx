@@ -129,11 +129,13 @@ export function SecurityDiagram({
       </div>
 
       {/* Bespoke Animated SVG Scene */}
-      <div
-        key={`${spec.id}-${mode}-${playing ? 'play' : 'pause'}`}
-        className="bg-diagram-dots px-3 py-5 sm:px-5 sm:py-6 overflow-x-auto"
-      >
-        {renderScene(spec, isVuln, playing)}
+      <div className="bg-diagram-dots px-3 py-4 sm:px-5 sm:py-6 overflow-x-auto no-scrollbar">
+        <div className="sm:hidden text-center font-mono text-[9px] uppercase tracking-widest text-neutral-500 mb-2">
+          ← Swipe diagram →
+        </div>
+        <div key={`${spec.id}-${mode}-${playing ? 'play' : 'pause'}`}>
+          {renderScene(spec, isVuln, playing)}
+        </div>
       </div>
 
       {/* Live Outcome Caption Footer */}

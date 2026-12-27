@@ -83,16 +83,16 @@ export default function HomePage() {
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
       {/* Editorial Hero */}
-      <section className="pt-16 pb-14 sm:pt-24 sm:pb-16">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-neutral-500">
+      <section className="pt-10 pb-10 sm:pt-24 sm:pb-16">
+        <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-neutral-500">
           Application Security Field Manual &middot; QA / CEH / Bug Bounty
         </p>
 
-        <h1 className="mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.035em] text-neutral-950 sm:text-5xl lg:text-[56px] leading-[1.06]">
+        <h1 className="mt-4 sm:mt-5 max-w-3xl text-[32px] font-semibold tracking-[-0.035em] text-neutral-950 sm:text-5xl lg:text-[56px] leading-[1.08]">
           Test web applications like a security engineer.
         </h1>
 
-        <p className="mt-5 max-w-2xl text-base sm:text-lg text-neutral-600 leading-relaxed font-normal">
+        <p className="mt-4 sm:mt-5 max-w-2xl text-[15px] sm:text-lg text-neutral-600 leading-relaxed font-normal">
           A stripped-down, practical curriculum for QA engineers. Every vulnerability explained plainly, paired with step-by-step test cases, an interactive Burp Suite guide, and nine in-browser labs.
         </p>
 
@@ -221,14 +221,14 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Minimal Category Tabs */}
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-neutral-200 pb-3">
+        {/* Minimal Category Tabs (swipeable row on mobile) */}
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-x-5 gap-y-2 border-b border-neutral-200 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setSelectedCategory(cat)}
-              className={`text-xs transition-colors cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap text-xs transition-colors cursor-pointer py-0.5 ${
                 selectedCategory === cat
                   ? 'font-semibold text-neutral-950 underline decoration-orange-600 decoration-2 underline-offset-[13px]'
                   : 'text-neutral-500 hover:text-neutral-950'
@@ -240,8 +240,8 @@ export default function HomePage() {
         </div>
 
         {/* Secondary Interactive Filter Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 py-3 border-b border-neutral-200 text-xs">
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 py-3 border-b border-neutral-200 text-xs">
+          <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap items-center gap-2 -mx-4 px-4 sm:mx-0 sm:px-0">
             {LEVELS.map((lvl) => (
               <button
                 key={lvl}
@@ -370,14 +370,14 @@ export default function HomePage() {
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3.5 pl-14 sm:pl-0 sm:pt-1 shrink-0 font-mono tabular-nums text-[11px] text-neutral-400">
+                    <div className="flex items-center gap-3.5 pl-9 sm:pl-0 sm:pt-1 shrink-0 font-mono tabular-nums text-[11px] text-neutral-400">
                       <span className="hidden lg:inline">{mod.owaspRef}</span>
                       <span>{mod.level}</span>
                       <span>{mod.estimatedTime}</span>
                       <button
                         type="button"
                         onClick={() => setExpandedSlug(isExpanded ? null : mod.slug)}
-                        className="inline-flex items-center gap-1 rounded border border-neutral-200 bg-[#f8f8f6] px-2 py-0.5 text-[10px] font-medium text-neutral-600 hover:border-neutral-950 hover:text-neutral-950 transition-colors cursor-pointer"
+                        className="inline-flex items-center gap-1 rounded border border-neutral-200 bg-[#f8f8f6] px-2.5 py-1 text-[10px] font-medium text-neutral-600 hover:border-neutral-950 hover:text-neutral-950 transition-colors cursor-pointer"
                       >
                         {isExpanded ? (
                           <>

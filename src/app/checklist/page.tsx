@@ -109,13 +109,13 @@ export default function ChecklistPage() {
       </header>
 
       <div className="space-y-3">
-        <div className="flex flex-wrap gap-x-5 gap-y-2 border-b border-neutral-200 pb-3">
+        <div className="flex flex-nowrap overflow-x-auto no-scrollbar sm:flex-wrap gap-x-5 gap-y-2 border-b border-neutral-200 pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
           {CATEGORIES.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => setCategory(cat)}
-              className={`text-xs transition-colors cursor-pointer ${
+              className={`shrink-0 whitespace-nowrap text-xs transition-colors cursor-pointer ${
                 category === cat
                   ? 'font-semibold text-neutral-950 underline decoration-orange-600 decoration-2 underline-offset-[13px]'
                   : 'text-neutral-500 hover:text-neutral-950'
@@ -163,7 +163,7 @@ export default function ChecklistPage() {
                 type="checkbox"
                 checked={checked}
                 onChange={() => handleToggle(item.id)}
-                className="mt-1 h-4 w-4 accent-neutral-950 cursor-pointer"
+                className="mt-0.5 h-5 w-5 sm:h-4 sm:w-4 accent-neutral-950 shrink-0 cursor-pointer"
               />
               <div className="flex-1 space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-2">
