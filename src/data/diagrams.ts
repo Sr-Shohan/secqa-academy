@@ -18,8 +18,29 @@ export interface DiagramNode {
   icon: NodeIconKind;
 }
 
+export type DiagramVariant =
+  | 'client-bypass'
+  | 'token-forge'
+  | 'keycard-idor'
+  | 'syntax-split'
+  | 'triangle-xss'
+  | 'cross-origin-csrf'
+  | 'price-tamper'
+  | 'pivot-ssrf'
+  | 'shield-stack'
+  | 'pipeline-gate'
+  | 'fanout-recon'
+  | 'radar-ports'
+  | 'oauth-fork'
+  | 'ssti-eval'
+  | 'parallel-race'
+  | 'otp-burst'
+  | 'triage-flow'
+  | 'mitm-proxy';
+
 export interface DiagramSpec {
   id: string;
+  variant: DiagramVariant;
   title: string;
   caption: string;
   trustLeftLabel: string;
@@ -48,6 +69,7 @@ export interface DiagramSpec {
 export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   'security-mindset-and-recon': {
     id: 'security-mindset-and-recon',
+    variant: 'client-bypass',
     title: 'Client Validation Bypass vs. Server Enforcement',
     caption: 'Frontend checks only protect the UI. Sending raw HTTP skips the browser rules completely.',
     trustLeftLabel: 'Untrusted Client',
@@ -71,6 +93,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'authentication-and-sessions': {
     id: 'authentication-and-sessions',
+    variant: 'token-forge',
     title: 'JWT Tampering & Signature Verification Flow',
     caption: 'A JWT payload is just Base64 text. Only cryptographic verification stops forged roles.',
     trustLeftLabel: 'Client Token',
@@ -94,6 +117,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'broken-access-control-idor': {
     id: 'broken-access-control-idor',
+    variant: 'keycard-idor',
     title: 'IDOR — Horizontal Object Tampering',
     caption: 'Authentication proves who you are (User #1042); Authorization proves which records you own.',
     trustLeftLabel: 'User #1042 Session',
@@ -118,6 +142,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'injection-flaws-sqli-nosqli': {
     id: 'injection-flaws-sqli-nosqli',
+    variant: 'syntax-split',
     title: 'SQL Injection — String Concat vs. Parameterized Query',
     caption: 'When quotes break out of data context, user text becomes executable database logic.',
     trustLeftLabel: 'Untrusted Input',
@@ -141,6 +166,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'cross-site-scripting-xss': {
     id: 'cross-site-scripting-xss',
+    variant: 'triangle-xss',
     title: 'Stored XSS — Script Injection to Victim Browser',
     caption: 'Unescaped HTML saved by an attacker executes silently inside every victim’s browser.',
     trustLeftLabel: 'Attacker Payload',
@@ -164,6 +190,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'csrf-cors-and-clickjacking': {
     id: 'csrf-cors-and-clickjacking',
+    variant: 'cross-origin-csrf',
     title: 'CSRF — Forged Cross-Site Request via Ambient Cookie',
     caption: 'Browsers auto-attach cookies to cross-site forms unless SameSite or anti-CSRF tokens stop them.',
     trustLeftLabel: 'Third-Party Origin',
@@ -187,6 +214,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'api-security-and-business-logic': {
     id: 'api-security-and-business-logic',
+    variant: 'price-tamper',
     title: 'Business Logic — Client Price & Role Tampering',
     caption: 'Even syntactically valid JSON can break business rules when the server trusts client totals.',
     trustLeftLabel: 'Tampered Checkout',
@@ -210,6 +238,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'file-upload-path-traversal-ssrf': {
     id: 'file-upload-path-traversal-ssrf',
+    variant: 'pivot-ssrf',
     title: 'SSRF & Path Traversal — Pivoting Inside the Network',
     caption: 'Trick the public web server into fetching private cloud metadata or reading local disk files.',
     trustLeftLabel: 'Public Internet',
@@ -233,6 +262,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'security-headers-and-misconfigurations': {
     id: 'security-headers-and-misconfigurations',
+    variant: 'shield-stack',
     title: 'Hardened HTTP Headers vs. Leaky Error Responses',
     caption: 'Baseline response headers instruct the browser how to defend itself against framing & sniffing.',
     trustLeftLabel: 'Browser Client',
@@ -257,6 +287,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'qa-security-workflow-and-tools': {
     id: 'qa-security-workflow-and-tools',
+    variant: 'pipeline-gate',
     title: 'DevSecOps QA Pipeline — Catching Bugs Before Prod',
     caption: 'Combine automated CI checks (headers, CVEs) with manual QA checks (IDOR, auth, logic).',
     trustLeftLabel: 'Every Sprint PR',
@@ -280,6 +311,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'ceh-footprinting-osint-recon': {
     id: 'ceh-footprinting-osint-recon',
+    variant: 'fanout-recon',
     title: 'Passive OSINT & Subdomain Discovery Map',
     caption: 'Passive footprinting finds forgotten staging servers and dangling CNAMEs without touching target.',
     trustLeftLabel: 'Public Sources',
@@ -303,6 +335,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'ceh-scanning-enumeration-nmap-burp': {
     id: 'ceh-scanning-enumeration-nmap-burp',
+    variant: 'radar-ports',
     title: 'Port Scanning & Directory Enumeration Flow',
     caption: 'Nmap exposes open infrastructure ports; ffuf and Burp Repeater reveal unlinked API routes.',
     trustLeftLabel: 'Authorized Tester',
@@ -326,6 +359,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'graphql-websockets-oauth-bounty': {
     id: 'graphql-websockets-oauth-bounty',
+    variant: 'oauth-fork',
     title: 'OAuth 2.0 redirect_uri Code Interception',
     caption: 'Weak callback allowlists let attackers steal single-use authorization codes via open redirect.',
     trustLeftLabel: 'OAuth Flow',
@@ -349,6 +383,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'xxe-ssti-deserialization': {
     id: 'xxe-ssti-deserialization',
+    variant: 'ssti-eval',
     title: 'SSTI — Template Input Escalated to Server Execution',
     caption: 'When untrusted text is concatenated directly into a template string, math expressions execute.',
     trustLeftLabel: 'Template Input',
@@ -372,6 +407,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'race-conditions-and-2fa-bypass': {
     id: 'race-conditions-and-2fa-bypass',
+    variant: 'parallel-race',
     title: 'Race Condition — Parallel Double-Spend Window',
     caption: 'Separate SELECT then UPDATE lets simultaneous requests pass the "unused?" check at once.',
     trustLeftLabel: 'Concurrent Burst',
@@ -396,6 +432,7 @@ export const MODULE_DIAGRAMS: Record<string, DiagramSpec> = {
   },
   'bug-bounty-reporting-cvss-ceh-ethics': {
     id: 'bug-bounty-reporting-cvss-ceh-ethics',
+    variant: 'triage-flow',
     title: 'Ethical Verification & Triage Lifecycle',
     caption: 'Prove impact strictly with your own test accounts, score CVSS honestly, and attach a cURL PoC.',
     trustLeftLabel: 'Authorized Scope',
@@ -429,6 +466,7 @@ export const LAB_DIAGRAMS: Record<PlaygroundLabId, DiagramSpec> = {
   ssrf: MODULE_DIAGRAMS['file-upload-path-traversal-ssrf'],
   otp: {
     id: 'otp-lab',
+    variant: 'otp-burst',
     title: 'OTP Brute-Force — Missing Rate Limit vs. 429 Lockout',
     caption: 'Without attempt caps, automated bursts crack a 4-digit OTP (10,000 combos) in seconds.',
     trustLeftLabel: 'Intruder Burst',
@@ -456,6 +494,7 @@ export const LAB_DIAGRAMS: Record<PlaygroundLabId, DiagramSpec> = {
 
 export const BURP_OVERVIEW_DIAGRAM: DiagramSpec = {
   id: 'burp-mitm-overview',
+  variant: 'mitm-proxy',
   title: 'How Burp Suite Intercepts HTTPS Traffic (MITM Proxy)',
   caption: 'Burp sits locally between your browser and the server—pausing requests so you can inspect or tamper.',
   trustLeftLabel: 'Your Machine (Local)',
