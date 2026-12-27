@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SecQA Lab — Application Security Testing for QA Engineers
 
-## Getting Started
+A modern, section-by-section learning platform and interactive security testing playground built specifically for QA Engineers.
 
-First, run the development server:
+## Features
+
+- **10-Module Section-by-Section Curriculum**: Covers Security Mindset, Auth & JWT, Broken Access Control (IDOR), SQL/NoSQL Injection, XSS, CSRF/CORS/Clickjacking, API & Business Logic Abuse, File Uploads & SSRF, Security Headers, and QA DevSecOps Workflows.
+- **Interactive Security Playground (`/playground`)**:
+  - SQL Injection Lab (Vulnerable vs. Parameterized Query Visualizer)
+  - XSS Sandbox (Safe in-browser simulation)
+  - IDOR & Access Control API Inspector
+  - JWT Tampering & `alg: none` Lab
+  - Security Headers & CORS Hardening Scorer
+  - Business Logic & Checkout Tamper Lab
+- **Pre-Release QA Security Checklist (`/checklist`)**: Filterable, persistent checklist saved in `localStorage`.
+- **Progress Tracking**: Tracks completed modules, solved labs, and verified checklist items.
+
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel via GitHub
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repository to GitHub:
+   ```bash
+   git add .
+   git commit -m "Initial commit: SecQA Lab"
+   git branch -M main
+   git remote add origin https://github.com/<YOUR_USERNAME>/<YOUR_REPO>.git
+   git push -u origin main
+   ```
+2. Go to [vercel.com](https://vercel.com), click **Add New → Project**, and import your GitHub repository.
+3. Click **Deploy** (Next.js is auto-detected with `npm run build`).
