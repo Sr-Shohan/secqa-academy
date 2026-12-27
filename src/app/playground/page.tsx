@@ -14,6 +14,7 @@ import { LogicLab } from '@/components/playground/LogicLab';
 import { SsrfLab } from '@/components/playground/SsrfLab';
 import { OtpLab } from '@/components/playground/OtpLab';
 import { CsrfLab } from '@/components/playground/CsrfLab';
+import { LabExplainer } from '@/components/playground/LabExplainer';
 
 const LABS: Array<{ id: PlaygroundLabId; label: string }> = [
   { id: 'sqli', label: 'SQL Injection' },
@@ -88,6 +89,9 @@ function PlaygroundContent() {
           );
         })}
       </div>
+
+      {/* Guided Analogy, 3-Step Mission & Hint */}
+      <LabExplainer labId={activeLab} />
 
       {/* High-Contrast Matte Ink Workbench */}
       <div className="rounded-xl border border-neutral-800 bg-[#111318] p-5 sm:p-7 text-slate-100 shadow-sm">

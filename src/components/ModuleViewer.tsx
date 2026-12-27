@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { SECURITY_MODULES } from '@/data/curriculum';
 import { SecurityModule } from '@/types/security';
 import { CopyButton } from '@/components/CopyButton';
+import { ConceptExplainer } from '@/components/ConceptExplainer';
 import { loadProgress, toggleModuleCompleted } from '@/lib/progress';
 
 interface ModuleViewerProps {
@@ -114,6 +115,9 @@ export function ModuleViewer({ moduleData }: ModuleViewerProps) {
               </div>
             )}
           </header>
+
+          {/* Interactive Analogy & Attack Flow */}
+          <ConceptExplainer slug={moduleData.slug} />
 
           {/* Concept & QA Relevance */}
           <section className="grid grid-cols-1 gap-8 md:grid-cols-2">
